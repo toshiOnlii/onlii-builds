@@ -1,0 +1,18 @@
+#!/bin/sh
+# Pre-commit: gitleaks on the staged changes. Fails closed: with no gitleaks binary on
+# PATH and Docker not running, the commit is refused.
+# Registered by `npm install` (prepare -> core.hooksPath).
+set -eu
+
+root=$(git rev-parse --show-toplevel)
+tsx="$root/node_modules/.bin/tsx"
+
+if [ ! -e "$tsx" ]; then
+  echo "pre-commit: node_modules がありません。先に npm install を実行してください。" >&2
+  exit 1
+fi
+
+if ! "$tsx" "$root/scripts/gitleaks.ts" git --staged --redact --verbose; then
+  echo "pre-commit: gitleaks がコミットを止めました（上の出力を確認）。--no-verify で迂回しないでください。" >&2
+  exit 1
+fi

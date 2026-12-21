@@ -1,0 +1,34 @@
+# --- Secrets: never commit (credentials live in GitHub Secrets / local env only) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+.npmrc
+.netrc
+.envrc
+.mcp.json
+credentials*.json
+.aws/
+
+# --- CDK: synthesized output; context can hold AWS account IDs ---
+cdk.out/
+cdk.context.json
+
+# --- Local working area ---
+.local/
+
+# --- Claude Code: personal settings ---
+.claude/settings.local.json
+
+# --- Node / OS ---
+node_modules/
+coverage/
+dist/
+*.tsbuildinfo
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
