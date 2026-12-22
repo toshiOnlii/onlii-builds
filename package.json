@@ -1,0 +1,34 @@
+{
+  "name": "onlii-builds",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Building in-house replacements for SaaS products with AI, one episode at a time",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/*",
+    "episodes/*/app"
+  ],
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "licenses": "tsx scripts/check-licenses.ts",
+    "secrets:scan": "tsx scripts/gitleaks.ts git --redact --verbose",
+    "new-episode": "tsx scripts/new-episode.ts",
+    "check": "npm run typecheck && npm run test && npm run licenses",
+    "format": "prettier --write \"scripts/**/*.ts\" \"tests/**/*.ts\" \"packages/*/src/**/*.ts\" \"episodes/*/app/**/*.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

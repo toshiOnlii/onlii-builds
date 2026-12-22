@@ -1,0 +1,6 @@
+{
+  "enabled": true,
+  "command": "npm run check --silent",
+  "timeoutMs": 300000,
+  "skipWhenClean": true
+}

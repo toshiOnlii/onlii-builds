@@ -1,0 +1,18 @@
+# gitleaks configuration for onlii-builds.
+# Starts from gitleaks' built-in rules and allowlists nothing.
+# Adding an allowlist entry, a .gitleaksignore file or an inline `gitleaks:allow`
+# needs the repository owner's approval: write the reason next to it.
+# Allowlist narrow patterns (a regex for the false positive), never whole paths.
+
+title = "onlii-builds"
+
+[extend]
+useDefault = true
+
+# Public repository: a Windows home directory path reveals the OS user name.
+# Logs, docs and test fixtures use repo-relative paths or a neutral drive (D:/work/...).
+[[rules]]
+id = "local-user-path"
+description = "Local Windows home directory path (C:\\Users\\<name>)"
+regex = '''(?i)\b[a-z]:(?:\\{1,2}|/)users(?:\\{1,2}|/)[a-z0-9._-]+'''
+keywords = ["users"]
